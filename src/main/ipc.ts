@@ -230,7 +230,7 @@ export function registerIpc(win: BrowserWindow): void {
 
   handle(IPC.settingsGet, () => store.settings)
   on(IPC.settingsSetLanguage, (language) => {
-    if ((language === 'en' || language === 'tr') && !languageForced())
+    if ((language === 'zh' || language === 'en' || language === 'tr') && !languageForced())
       store.updateSettings({ language })
   })
   handle(IPC.transferSave, (payload, username) =>
@@ -246,7 +246,7 @@ export function registerIpc(win: BrowserWindow): void {
       value === null ? null : asString(value, 'value')
     )
   )
-  handle(IPC.aiTest, (language) => aiTest(language === 'tr' ? 'tr' : 'en'))
+  handle(IPC.aiTest, (language) => aiTest(language === 'tr' ? 'tr' : language === 'zh' ? 'zh' : 'en'))
   handle(IPC.aiSuggest, (request) => aiSuggest(request))
   handle(IPC.aiListModels, (provider) => aiListModels(provider))
   handle(IPC.aiSnippet, (request) => aiSnippet(request))

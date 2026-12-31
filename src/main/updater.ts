@@ -41,7 +41,7 @@ let state: UpdateState = {
   currentVersion: app.getVersion(),
   installer: null,
   status: 'idle',
-  autoCheck: true
+  autoCheck: false
 }
 
 function set(patch: Partial<UpdateState>): void {
@@ -138,20 +138,9 @@ async function checkLatestRelease(): Promise<void> {
 }
 
 export async function checkForUpdates(): Promise<UpdateState> {
-  if (['checking', 'downloading', 'downloaded', 'installing'].includes(state.status)) return state
-  set({ status: 'checking', error: undefined })
-  try {
-    if (updater) {
-      const result = await updater.checkForUpdates()
-      if (result?.isUpdateAvailable) setAvailable(result.updateInfo.version)
-      else set({ status: 'up-to-date' })
-    } else {
-      await checkLatestRelease()
-    }
-  } catch (err) {
-    set({ status: 'error', error: message(err) })
-  }
-  set({ checkedAt: Date.now() })
+  // Fixed build: never update from upstream, it would overwrite the keyboard-layout fix.
+  void checkLatestRelease
+  set({ status: 'up-to-date', autoCheck: false, error: undefined, checkedAt: Date.now() })
   return state
 }
 
@@ -371,7 +360,7 @@ export function initUpdater(win: BrowserWindow): void {
   state = {
     ...state,
     installer: updater ? installer : null,
-    autoCheck: store.settings.autoUpdateCheck !== false
+    autoCheck: false
   }
   // Geliştirme sürümünde (ve testlerde) denetim yalnız elle yapılır.
   if (!app.isPackaged && !testFeed) return

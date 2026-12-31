@@ -11,7 +11,7 @@ const platformInfo = ipcRenderer.sendSync(IPC.platformInfo) as {
   positions?: boolean
   alarmWarmupMs?: number | null
   alarmSnippetWaitMs?: number | null
-  language?: 'en' | 'tr'
+  language?: 'zh' | 'en' | 'tr'
   languageForced?: boolean
   terminalWebgl?: boolean
 } | null
@@ -21,7 +21,7 @@ const api: JumpDeskApi = {
   windowPositions: platformInfo?.positions !== false,
   alarmWarmupMs: platformInfo?.alarmWarmupMs ?? null,
   alarmSnippetWaitMs: platformInfo?.alarmSnippetWaitMs ?? null,
-  language: platformInfo?.language ?? 'en',
+  language: platformInfo?.language ?? 'zh',
   languageForced: platformInfo?.languageForced === true,
   terminalWebgl: platformInfo?.terminalWebgl !== false,
   auth: {

@@ -1,7 +1,7 @@
 import { EventEmitter } from 'events'
 import type { ApiResult } from '@shared/types'
 import { jmsSession, serverOrigin, serverUrl } from '../config'
-import { mt } from '../i18n'
+import { currentLanguage, mt } from '../i18n'
 
 /** `unauthorized`: sunucu oturumu geçersiz saydı (401). */
 export const jmsEvents = new EventEmitter()
@@ -44,7 +44,7 @@ export async function jmsRequest<T>(
 
   const headers: Record<string, string> = {
     Accept: 'application/json',
-    'Accept-Language': 'en',
+    'Accept-Language': currentLanguage() === 'zh' ? 'zh-hans' : currentLanguage(),
     'X-Requested-With': 'XMLHttpRequest'
   }
   const org = (await cookieValue('X-JMS-LUNA-ORG')) ?? (await cookieValue('X-JMS-ORG'))
