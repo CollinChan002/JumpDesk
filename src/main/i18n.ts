@@ -1,6 +1,6 @@
 import { store } from './store'
 
-type Language = 'en' | 'tr'
+type Language = 'zh' | 'en' | 'tr'
 type Params = Record<string, string | number>
 
 /**
@@ -79,10 +79,78 @@ const EN: Record<string, string> = {
   Çıkış: 'Quit'
 }
 
+
+/** 简体中文词典：键为土耳其语源文案，值为中文。 */
+const ZH: Record<string, string> = {
+  '{url} bir JumpServer sunucusu gibi yanıt vermedi (HTTP {status}).':
+    '{url} 的响应不像 JumpServer 服务器（HTTP {status}）。',
+  'zaman aşımı': '连接超时',
+  bağlanılamadı: '连接失败',
+  '{url} adresine ulaşılamadı ({reason}).': '无法访问 {url}（{reason}）。',
+  'Oturum süresi doldu, yeniden giriş yapın.': '会话已过期，请重新登录。',
+  'Geçerli bir sunucu adresi girin.': '请输入有效的服务器地址。',
+  'Sunucu adresi girin.': '请输入服务器地址。',
+  'Giriş sayfası açılamadı ({description}): {url}': '无法打开登录页（{description}）：{url}',
+  'Sunucu adresi girilmedi.': '尚未输入服务器地址。',
+  'Sunucuya ulaşılamadı: {message}': '无法连接服务器：{message}',
+  'Oturum süresi doldu': '会话已过期',
+  'İndirme bulunamadı': '未找到下载',
+  'JumpDesk Dışa Aktarım Dosyası': 'JumpDesk 导出文件',
+  'Dışa Aktar': '导出',
+  'İçe Aktar': '导入',
+  Pencere: '窗口',
+  'Kurulum başlatılamadı: {message}': '无法启动安装：{message}',
+  'Parola penceresi kapatıldı; güncelleme kurulmadı.': '密码窗口已关闭，未安装更新。',
+  'JumpDesk bu oturumda yönetici yetkisi isteyemiyor. Tepsi simgesinden "Çıkış" ile kapatıp yeniden açın, sonra tekrar deneyin.':
+    'JumpDesk 在此会话中无法请求管理员权限。请从托盘图标退出后重新打开，再重试。',
+  'Yönetici yetkisi alınamadı; güncelleme kurulmadı.': '无法获取管理员权限，未安装更新。',
+  'Güncelleme kurulamadı (çıkış kodu {code}).': '更新安装失败（退出代码 {code}）。',
+  'Yapay zeka yanıt vermedi (zaman aşımı).': 'AI 服务无响应（超时）。',
+  'Yapay zeka sağlayıcısına ulaşılamadı: {message}': '无法连接 AI 服务商：{message}',
+  'API anahtarı geçersiz ya da bu işlem için yetkisi yok.': 'API 密钥无效，或无权执行此操作。',
+  'Model ya da adres bulunamadı.': '未找到模型或地址。',
+  'Sağlayıcının istek sınırına ulaşıldı; biraz sonra yeniden deneyin.':
+    '已达到服务商的请求上限，请稍后重试。',
+  'Yapay zeka isteği başarısız oldu (HTTP {status}): {detail}':
+    'AI 请求失败（HTTP {status}）：{detail}',
+  'Yapay zeka yanıtı okunamadı.': '无法读取 AI 响应。',
+  'Adres http:// ya da https:// ile başlamalı.': '地址必须以 http:// 或 https:// 开头。',
+  'Bu sistemde şifreleme kullanılamıyor; API anahtarı kaydedilmedi.':
+    '此系统无法使用加密，API 密钥未保存。',
+  'Kayıtlı API anahtarı çözülemedi; anahtarı yeniden girin.':
+    '已保存的 API 密钥无法解密，请重新输入。',
+  'Bir soru yazın.': '请输入问题。',
+  'Yapay zeka ile autocomplete kapalı.': 'AI 自动补全已关闭。',
+  'Yapay zeka ile snippet üretme kapalı.': 'AI 生成代码片段已关闭。',
+  'Yapay zeka ile kural üretme kapalı.': 'AI 生成规则已关闭。',
+  'Yapay zeka ile seçili çıktıyı açıklama kapalı.': 'AI 解释选中输出已关闭。',
+  'Yapay zeka ile alarm açıklama kapalı.': 'AI 告警解释已关闭。',
+  'Snippet’in ne yapacağını yazın.': '请描述代码片段要做什么。',
+  'Neyin yakalanacağını yazın.': '请描述要捕获什么。',
+  'Açıklanacak metin boş.': '要解释的文本为空。',
+  'Yapay zeka ayarları eksik. Ayarlar → Yapay Zeka bölümünü doldurun.':
+    'AI 设置不完整，请填写「设置 → AI」。',
+  'Yapay zeka isteği başarısız oldu.': 'AI 请求失败。',
+  'Bu kuruluş anahtarı bir çalışma alanına bağlı değil. "Çalışma Alanı Kimliği" alanına kullanılacak çalışma alanının kimliğini (wrkspc_…) girin ya da bir çalışma alanına ait anahtar kullanın.':
+    '此组织密钥未绑定工作区。请在「工作区 ID」中填入要使用的工作区 ID（wrkspc_…），或改用属于某个工作区的密钥。',
+  '{field} geçerli değil.': '{field} 无效。',
+  'Model listesi alınamadı.': '无法获取模型列表。',
+  'Çalışma Alanı Kimliği (İsteğe Bağlı)': '工作区 ID（可选）',
+  Adres: '地址',
+  'Kaynak Adı': '资源名称',
+  Model: '模型',
+  'Dağıtım Adı': '部署名称',
+  'Kayıtlı Düzenler': '已保存的布局',
+  'Kayıtlı düzen yok': '没有已保存的布局',
+  'Klasörde düzen yok': '此文件夹中没有布局',
+  "JumpDesk'i Göster": '显示 JumpDesk',
+  Çıkış: '退出'
+}
+
 /** Ortam değişkeniyle sabitlenen dil (testler). */
 function forcedLanguage(): Language | null {
   const value = process.env['JUMPDESK_LANGUAGE']
-  return value === 'en' || value === 'tr' ? value : null
+  return value === 'zh' || value === 'en' || value === 'tr' ? value : null
 }
 
 export function languageForced(): boolean {
@@ -90,11 +158,12 @@ export function languageForced(): boolean {
 }
 
 export function currentLanguage(): Language {
-  return forcedLanguage() ?? store.settings.language ?? 'en'
+  return forcedLanguage() ?? store.settings.language ?? 'zh'
 }
 
 export function mt(source: string, params?: Params): string {
-  const text = currentLanguage() === 'tr' ? source : (EN[source] ?? source)
+  const language = currentLanguage()
+  const text = language === 'tr' ? source : ((language === 'zh' ? ZH : EN)[source] ?? source)
   return params
     ? text.replace(/\{(\w+)\}/g, (m, k: string) => (k in params ? String(params[k]) : m))
     : text
