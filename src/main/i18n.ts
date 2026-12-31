@@ -22,6 +22,7 @@ const EN: Record<string, string> = {
   'Sunucuya ulaşılamadı: {message}': 'Could not reach the server: {message}',
   'Oturum süresi doldu': 'Session expired',
   'İndirme bulunamadı': 'Download not found',
+  'indirilen-dosya': 'downloaded-file',
   'JumpDesk Dışa Aktarım Dosyası': 'JumpDesk Export File',
   'Dışa Aktar': 'Export',
   'İçe Aktar': 'Import',
@@ -67,6 +68,8 @@ const EN: Record<string, string> = {
     'This organization key is not scoped to a workspace. Enter the ID of the workspace to use (wrkspc_…) in "Workspace ID", or use a key that belongs to a workspace.',
   '{field} geçerli değil.': '{field} is not valid.',
   'Model listesi alınamadı.': 'Could not get the model list.',
+  'Geçersiz sağlayıcı': 'Invalid provider',
+  'Geçersiz alan': 'Invalid field',
   'Çalışma Alanı Kimliği (İsteğe Bağlı)': 'Workspace ID (Optional)',
   Adres: 'Address',
   'Kaynak Adı': 'Resource Name',
@@ -76,7 +79,10 @@ const EN: Record<string, string> = {
   'Kayıtlı düzen yok': 'No saved layouts',
   'Klasörde düzen yok': 'No layouts in this folder',
   "JumpDesk'i Göster": 'Show JumpDesk',
-  Çıkış: 'Quit'
+  Çıkış: 'Quit',
+  'Yetkisiz gönderici': 'Unauthorized sender',
+  'Geçersiz parametre: {name}': 'Invalid parameter: {name}',
+  'Geçersiz tema': 'Invalid theme'
 }
 
 
@@ -95,6 +101,7 @@ const ZH: Record<string, string> = {
   'Sunucuya ulaşılamadı: {message}': '无法连接服务器：{message}',
   'Oturum süresi doldu': '会话已过期',
   'İndirme bulunamadı': '未找到下载',
+  'indirilen-dosya': '已下载文件',
   'JumpDesk Dışa Aktarım Dosyası': 'JumpDesk 导出文件',
   'Dışa Aktar': '导出',
   'İçe Aktar': '导入',
@@ -135,6 +142,8 @@ const ZH: Record<string, string> = {
     '此组织密钥未绑定工作区。请在「工作区 ID」中填入要使用的工作区 ID（wrkspc_…），或改用属于某个工作区的密钥。',
   '{field} geçerli değil.': '{field} 无效。',
   'Model listesi alınamadı.': '无法获取模型列表。',
+  'Geçersiz sağlayıcı': '无效的服务商',
+  'Geçersiz alan': '无效字段',
   'Çalışma Alanı Kimliği (İsteğe Bağlı)': '工作区 ID（可选）',
   Adres: '地址',
   'Kaynak Adı': '资源名称',
@@ -144,7 +153,10 @@ const ZH: Record<string, string> = {
   'Kayıtlı düzen yok': '没有已保存的布局',
   'Klasörde düzen yok': '此文件夹中没有布局',
   "JumpDesk'i Göster": '显示 JumpDesk',
-  Çıkış: '退出'
+  Çıkış: '退出',
+  'Yetkisiz gönderici': '未授权的发送方',
+  'Geçersiz parametre: {name}': '无效参数：{name}',
+  'Geçersiz tema': '无效主题'
 }
 
 /** Ortam değişkeniyle sabitlenen dil (testler). */

@@ -7,12 +7,12 @@
   "main": "./out/main/index.js",
   "author": "metin-aydin",
   "license": "MIT",
-  "homepage": "https://github.com/metin-aydin/JumpDesk",
+  "homepage": "https://github.com/CollinChan002/JumpDesk",
   "repository": {
     "type": "git",
-    "url": "https://github.com/metin-aydin/JumpDesk.git"
+    "url": "https://github.com/CollinChan002/JumpDesk.git"
   },
-  "bugs": "https://github.com/metin-aydin/JumpDesk/issues",
+  "bugs": "https://github.com/CollinChan002/JumpDesk/issues",
   "private": true,
   "scripts": {
     "format": "prettier --write .",

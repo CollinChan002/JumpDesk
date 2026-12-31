@@ -111,7 +111,7 @@ export function setAiConfig(patch: AiConfigPatch): AiConfig {
   const ai = stored()
   if (patch.provider !== undefined) {
     if (patch.provider !== null && !isProvider(patch.provider))
-      throw new Error('Geçersiz sağlayıcı')
+      throw new Error(mt('Geçersiz sağlayıcı'))
     ai.provider = patch.provider
   }
   if (patch.field) {
@@ -120,7 +120,7 @@ export function setAiConfig(patch: AiConfigPatch): AiConfig {
       ? aiProviderInfo(provider).fields.find((f) => f.key === key)
       : null
     if (!def || def.secret || typeof value !== 'string' || value.length > MAX_FIELD)
-      throw new Error('Geçersiz alan')
+      throw new Error(mt('Geçersiz alan'))
     const trimmed = value.trim()
     if (
       trimmed &&
@@ -151,13 +151,13 @@ export function setAiSecret(provider: AiProvider, key: string, value: string | n
   const def = isProvider(provider)
     ? aiProviderInfo(provider).fields.find((f) => f.key === key)
     : null
-  if (!def?.secret) throw new Error('Geçersiz alan')
+  if (!def?.secret) throw new Error(mt('Geçersiz alan'))
   const ai = stored()
   const secrets = { ...ai.secrets[provider] }
   const trimmed = typeof value === 'string' ? value.trim() : ''
   if (!trimmed) delete secrets[key]
   else {
-    if (trimmed.length > MAX_SECRET) throw new Error('Geçersiz alan')
+    if (trimmed.length > MAX_SECRET) throw new Error(mt('Geçersiz alan'))
     if (!ensureEncryption())
       throw new AiError(mt('Bu sistemde şifreleme kullanılamıyor; API anahtarı kaydedilmedi.'))
     secrets[key] = safeStorage.encryptString(trimmed).toString('base64')

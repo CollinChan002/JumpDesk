@@ -20,7 +20,7 @@ function safeName(name: string): string {
     .map((c) => (c.charCodeAt(0) < 32 ? '_' : c))
     .join('')
     .trim()
-  return base && base !== '.' && base !== '..' ? base : 'indirilen-dosya'
+  return base && base !== '.' && base !== '..' ? base : mt('indirilen-dosya')
 }
 
 function uniquePath(dir: string, name: string): string {

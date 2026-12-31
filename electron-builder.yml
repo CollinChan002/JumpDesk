@@ -73,6 +73,6 @@ npmRebuild: false
 # paketler ona eklenir, iş akışının son adımı yayımlar. Uygulama içi güncelleme aynı depoyu okur (src/main/updater.ts).
 publish:
   provider: github
-  owner: metin-aydin
+  owner: CollinChan002
   repo: JumpDesk
   releaseType: draft

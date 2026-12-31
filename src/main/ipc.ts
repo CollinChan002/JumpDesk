@@ -34,7 +34,7 @@ import {
   aiRule,
   aiExplain
 } from './ai'
-import { currentLanguage, languageForced } from './i18n'
+import { currentLanguage, languageForced, mt } from './i18n'
 import { store } from './store'
 import { openImport, saveExport } from './transfer'
 import {
@@ -54,7 +54,8 @@ function themeInfo(): ThemeInfo {
 }
 
 const asString = (v: unknown, name: string): string => {
-  if (typeof v !== 'string' || v.length > 4096) throw new Error(`Geçersiz parametre: ${name}`)
+  if (typeof v !== 'string' || v.length > 4096)
+    throw new Error(mt('Geçersiz parametre: {name}', { name }))
   return v
 }
 
@@ -89,7 +90,7 @@ export function registerIpc(win: BrowserWindow): void {
 
   const handle = (channel: string, fn: (...args: unknown[]) => unknown): void => {
     ipcMain.handle(channel, (e, ...args) => {
-      if (!fromApp(e)) throw new Error('Yetkisiz gönderici')
+      if (!fromApp(e)) throw new Error(mt('Yetkisiz gönderici'))
       return fn(...args)
     })
   }
@@ -168,7 +169,8 @@ export function registerIpc(win: BrowserWindow): void {
   })
   handle(IPC.downloadBegin, (name) => downloads.begin(asString(name, 'name')))
   handle(IPC.downloadWrite, (id, data) => {
-    if (!(data instanceof Uint8Array)) throw new Error('Geçersiz parametre: data')
+    if (!(data instanceof Uint8Array))
+      throw new Error(mt('Geçersiz parametre: {name}', { name: 'data' }))
     return downloads.write(asString(id, 'id'), data)
   })
   handle(IPC.downloadEnd, (id, ok) => downloads.end(asString(id, 'id'), ok === true))
@@ -218,7 +220,7 @@ export function registerIpc(win: BrowserWindow): void {
   handle(IPC.themeGet, () => themeInfo())
   handle(IPC.themeSet, (pref) => {
     const preference = asString(pref, 'theme') as ThemePreference
-    if (!['system', 'dark', 'light'].includes(preference)) throw new Error('Geçersiz tema')
+    if (!['system', 'dark', 'light'].includes(preference)) throw new Error(mt('Geçersiz tema'))
     store.updateSettings({ theme: preference })
     nativeTheme.themeSource = preference
     return themeInfo()

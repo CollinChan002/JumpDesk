@@ -60,6 +60,8 @@ export function RdpPane({
   callbacks.current = { onState, onJmsEvent }
   const visibleRef = useRef(visible)
   visibleRef.current = visible
+  const activeRef = useRef(active)
+  activeRef.current = active
 
   useEffect(() => {
     const wrap = wrapRef.current
@@ -87,6 +89,17 @@ export function RdpPane({
     let lastClipboard = ''
     let resizeTimer: ReturnType<typeof setTimeout> | null = null
     let connected = false
+    let disposed = false
+    let failed = false
+
+    const reportState = (nextState: RdpState, detail?: string): void => {
+      if (!disposed) callbacks.current.onState(nextState, detail)
+    }
+    const reportError = (status: Guacamole.Status): void => {
+      if (disposed || failed) return
+      failed = true
+      reportState('error', errorText(status))
+    }
 
     const fitScale = (): void => {
       const w = display.getWidth()
@@ -100,7 +113,7 @@ export function RdpPane({
     const originalInstruction = tunnel.oninstruction
     tunnel.oninstruction = (opcode, args) => {
       originalInstruction?.(opcode, args)
-      if (opcode === 'jms_event') {
+      if (!disposed && opcode === 'jms_event') {
         let data: unknown = args[1]
         try {
           data = JSON.parse(String(args[1]))
@@ -114,19 +127,20 @@ export function RdpPane({
     client.onstatechange = (state) => {
       if (state === 3) {
         connected = true
-        callbacks.current.onState('connected')
+        reportState('connected')
         fitScale()
       } else if (state === 5) {
-        callbacks.current.onState(
+        if (failed) return
+        reportState(
           connected ? 'closed' : 'error',
           connected ? undefined : t('Uzak masaüstüne bağlanılamadı')
         )
       } else if (state === 1 || state === 2) {
-        callbacks.current.onState('connecting')
+        reportState('connecting')
       }
     }
-    client.onerror = (status) => callbacks.current.onState('error', errorText(status))
-    tunnel.onerror = (status) => callbacks.current.onState('error', errorText(status))
+    client.onerror = reportError
+    tunnel.onerror = reportError
 
     client.onclipboard = (stream, mimetype) => {
       if (!/^text\//.test(mimetype)) return
@@ -134,14 +148,16 @@ export function RdpPane({
       let text = ''
       reader.ontext = (chunk) => (text += chunk)
       reader.onend = () => {
+        if (disposed) return
         lastClipboard = text
         void navigator.clipboard.writeText(text).catch(() => undefined)
       }
     }
 
     const pushClipboard = async (): Promise<void> => {
-      if (!connected) return
+      if (disposed || !connected || !visibleRef.current) return
       const text = await navigator.clipboard.readText().catch(() => '')
+      if (disposed || !connected || !visibleRef.current) return
       if (!text || text === lastClipboard) return
       lastClipboard = text
       const stream = client.createClipboardStream('text/plain')
@@ -163,10 +179,13 @@ export function RdpPane({
     keyboard.onkeyup = (keysym) => client.sendKeyEvent(0, keysym)
 
     const onFocus = (): void => void pushClipboard()
+    const onWindowFocus = (): void => {
+      if (activeRef.current && visibleRef.current) void pushClipboard()
+    }
     const onBlur = (): void => keyboard.reset()
     wrap.addEventListener('focus', onFocus)
     wrap.addEventListener('blur', onBlur)
-    window.addEventListener('focus', onFocus)
+    window.addEventListener('focus', onWindowFocus)
 
     const ro = observeSize(wrap, () => {
       if (!visibleRef.current) return
@@ -198,16 +217,21 @@ export function RdpPane({
     client.connect(params.toString())
 
     return () => {
+      disposed = true
       ro.stop()
       unsubscribeMoved()
       if (resizeTimer) clearTimeout(resizeTimer)
       wrap.removeEventListener('focus', onFocus)
       wrap.removeEventListener('blur', onBlur)
-      window.removeEventListener('focus', onFocus)
+      window.removeEventListener('focus', onWindowFocus)
       keyboard.onkeydown = null
       keyboard.onkeyup = null
       keyboard.reset()
       previewRegistry.delete(tabId)
+      client.onstatechange = null
+      client.onerror = null
+      tunnel.onerror = null
+      client.onclipboard = null
       client.disconnect()
       displayEl.remove()
     }
