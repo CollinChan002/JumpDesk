@@ -182,3 +182,7 @@ macOS 应用的发布构建使用 Developer ID 证书签名，并经 Apple 公�
 ## 许可证
 
 [MIT](LICENSE)。`swagger.json` 是 JumpServer 的 API 描述（GPLv3），保留作参考。
+
+## 代码签名
+
+Windows 发布包的代码签名政策见 [CODE_SIGNING.md](CODE_SIGNING.md)。Free code signing provided by SignPath.io, certificate by SignPath Foundation.

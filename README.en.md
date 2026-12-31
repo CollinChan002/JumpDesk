@@ -182,3 +182,7 @@ User-facing text is written in Turkish in the source and translated through `src
 ## License
 
 [MIT](LICENSE). `swagger.json` is JumpServer's API description (GPLv3), kept for reference.
+
+## Code signing
+
+See the [code signing policy](CODE_SIGNING.md) for Windows releases. Free code signing provided by SignPath.io, certificate by SignPath Foundation.
