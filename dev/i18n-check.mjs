@@ -83,6 +83,7 @@ const ALLOW = new Set([
   '.*',
   'English',
   'Türkçe',
+  '简体中文',
   'Ctrl+Space',
   'Linux',
   'Windows',

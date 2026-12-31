@@ -199,7 +199,7 @@ function cleanRequest(raw: unknown): AiSuggestRequest {
   const platform = ['linux', 'unix', 'windows', 'macos', 'bsd'].includes(String(r.platform))
     ? String(r.platform)
     : 'linux'
-  return { question, history, platform, language: r.language === 'tr' ? 'tr' : 'en' }
+  return { question, history, platform, language: r.language === 'tr' ? 'tr' : r.language === 'zh' ? 'zh' : 'en' }
 }
 
 const FEATURE_OFF: Record<keyof AiFeatures, string> = {
@@ -254,7 +254,8 @@ export function aiSuggest(raw: unknown, requireFeature = true): Promise<AiSugges
   )
 }
 
-const cleanLanguage = (value: unknown): 'en' | 'tr' => (value === 'tr' ? 'tr' : 'en')
+const cleanLanguage = (value: unknown): 'zh' | 'en' | 'tr' =>
+  value === 'tr' ? 'tr' : value === 'zh' ? 'zh' : 'en'
 const cleanPlatform = (value: unknown): string =>
   ['linux', 'unix', 'windows', 'macos', 'bsd'].includes(String(value)) ? String(value) : 'linux'
 const text = (value: unknown, max: number): string =>
@@ -321,7 +322,7 @@ export function aiExplain(raw: unknown): Promise<AiExplainResult> {
 }
 
 /** Ayarların denenmesi: sabit, zararsız bir soruyla istek gönderilir. */
-export function aiTest(language: 'en' | 'tr'): Promise<AiSuggestResult> {
+export function aiTest(language: 'zh' | 'en' | 'tr'): Promise<AiSuggestResult> {
   return aiSuggest(
     { question: 'Show free disk space', history: [], platform: 'linux', language },
     false
