@@ -31,6 +31,6 @@ jobs:
       - name: Publish to release
         uses: softprops/action-gh-release@v2
         with:
-        tag_name: v0.2.12-zh
-        name: JumpDesk 0.2.12 中文版
-        files: dist/*.exe
+          tag_name: v0.2.12-zh
+          name: JumpDesk 0.2.12 中文版
+          files: dist/*.exe
