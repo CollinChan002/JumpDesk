@@ -190,7 +190,7 @@ export interface AiSuggestRequest {
   history: AiTurn[]
   /** Yalnız sunucunun türü (ör. linux, windows); ad, adres ya da sunucudaki hiçbir veri gönderilmez. */
   platform: string
-  language: 'en' | 'tr'
+  language: 'zh' | 'en' | 'tr'
 }
 
 export type AiSuggestResult =
@@ -199,7 +199,7 @@ export type AiSuggestResult =
 /** Snippet üretme isteği: kullanıcının tarifi. */
 export interface AiSnippetRequest {
   description: string
-  language: 'en' | 'tr'
+  language: 'zh' | 'en' | 'tr'
 }
 
 export interface AiSnippetOption {
@@ -216,7 +216,7 @@ export type AiSnippetResult =
 export interface AiRuleRequest {
   description: string
   sample: string
-  language: 'en' | 'tr'
+  language: 'zh' | 'en' | 'tr'
 }
 
 export interface AiRuleOption {
@@ -243,7 +243,7 @@ export interface AiExplainRequest {
   /** Kullanıcının ek sorusu (isteğe bağlı). */
   question: string
   platform: string
-  language: 'en' | 'tr'
+  language: 'zh' | 'en' | 'tr'
 }
 
 export interface AiExplanation {

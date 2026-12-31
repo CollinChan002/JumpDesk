@@ -3,15 +3,17 @@ import { create } from 'zustand'
 import { jumpdesk } from '@/lib/jumpdesk'
 import { onUserScope, readUserItem, writeUserItem } from '@/lib/user-storage'
 import { EN } from '@/i18n/en'
+import { ZH } from '@/i18n/zh'
 
 /**
  * Arayüz dili. Kaynak metinler Türkçedir ve doğrudan anahtar olarak kullanılır: `t('Yeni Bağlantı')` İngilizcede
  * sözlükteki karşılığını, Türkçede metnin kendisini döndürür. Parametreler `{ad}` biçiminde yazılır:
  * `t('{n} sunucuya bağlan', { n })`. Sayıya göre değişen İngilizce karşılıklar sözlükte işlev olarak tanımlanır.
  */
-export type Language = 'en' | 'tr'
+export type Language = 'zh' | 'en' | 'tr'
 
 export const LANGUAGES: { id: Language; label: string }[] = [
+  { id: 'zh', label: '简体中文' },
   { id: 'en', label: 'English' },
   { id: 'tr', label: 'Türkçe' }
 ]
@@ -19,7 +21,7 @@ export const LANGUAGES: { id: Language; label: string }[] = [
 export type Params = Record<string, string | number>
 export type Dictionary = Record<string, string | ((params: Params) => string)>
 
-export const isLanguage = (v: unknown): v is Language => v === 'en' || v === 'tr'
+export const isLanguage = (v: unknown): v is Language => v === 'zh' || v === 'en' || v === 'tr'
 
 const KEY = 'language'
 
@@ -41,8 +43,9 @@ const misses = new Set<string>()
 
 /** Metni geçerli dile çevirir; React dışındaki kod (depolar, bildirimler) doğrudan kullanır. */
 export function t(source: string, params?: Params): string {
-  if (useLanguage.getState().language === 'tr') return fill(source, params)
-  const entry = EN[source]
+  const language = useLanguage.getState().language
+  if (language === 'tr') return fill(source, params)
+  const entry = (language === 'zh' ? ZH : EN)[source]
   if (entry === undefined) {
     misses.add(source)
     return fill(source, params)
@@ -64,7 +67,8 @@ export function useT(): typeof t {
 
 /** Tarih ve sayı biçimlendirmesi için geçerli dilin yerel ayarı. */
 export function currentLocale(): string {
-  return useLanguage.getState().language === 'tr' ? 'tr-TR' : 'en-US'
+  const language = useLanguage.getState().language
+  return language === 'zh' ? 'zh-CN' : language === 'tr' ? 'tr-TR' : 'en-US'
 }
 
 function apply(language: Language): void {

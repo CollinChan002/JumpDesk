@@ -17,7 +17,7 @@ export interface RdpPaneProps {
   onJmsEvent?: (event: string, data: unknown) => void
 }
 
-const KEYBOARD_LAYOUT = 'tr-tr-qwerty'
+const KEYBOARD_LAYOUT = 'en-us-qwerty'
 const RESIZE_DEBOUNCE_MS = 300
 
 function lionWsUrl(server: string): string {

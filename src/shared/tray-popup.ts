@@ -18,7 +18,7 @@ export const TRAY_POPUP_IPC = {
 export interface TrayPopupState {
   folders: string[]
   layouts: TrayLayout[]
-  language: 'en' | 'tr'
+  language: 'zh' | 'en' | 'tr'
   dark: boolean
 }
 

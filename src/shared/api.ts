@@ -158,7 +158,7 @@ export interface JumpDeskApi {
   alarmWarmupMs: number | null
   alarmSnippetWaitMs: number | null
   /** Açılıştaki arayüz dili: son seçilen dil, hiç seçilmediyse İngilizce. */
-  language: 'en' | 'tr'
+  language: 'zh' | 'en' | 'tr'
   /** Dil ortam değişkeniyle (JUMPDESK_LANGUAGE, testler) sabitlendi; ayardan değiştirilemez. */
   languageForced: boolean
   /** Terminaller WebGL ile çizilir; JUMPDESK_DISABLE_WEBGL=1 ile DOM çizici kullanılır (GPU sorunlarında, ölçümde). */
@@ -238,7 +238,7 @@ export interface JumpDeskApi {
   settings: {
     get(): Promise<AppSettings>
     /** Son seçilen dili ana sürece bildirir (giriş ekranı ve ana süreç iletileri için). */
-    setLanguage(language: 'en' | 'tr'): void
+    setLanguage(language: 'zh' | 'en' | 'tr'): void
   }
   net: {
     /** Ana makine adını istemcinin DNS'iyle IPv4 adresine çözer; çözülemezse null. */
@@ -287,7 +287,7 @@ export interface JumpDeskApi {
     }): Promise<AiConfig>
     /** Boş değer kayıtlı anahtarı siler. */
     setSecret(provider: AiProvider, key: string, value: string | null): Promise<AiConfig>
-    test(language: 'en' | 'tr'): Promise<AiSuggestResult>
+    test(language: 'zh' | 'en' | 'tr'): Promise<AiSuggestResult>
     /** Sağlayıcının, kayıtlı anahtarla kullanılabilen modelleri (Azure'da boş). */
     listModels(
       provider: AiProvider
