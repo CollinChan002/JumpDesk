@@ -1,3 +1,5 @@
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 <p align="center">
   <img src="build/icons/256x256.png" width="112" alt="JumpDesk logo">
 </p>
