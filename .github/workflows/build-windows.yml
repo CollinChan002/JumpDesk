@@ -17,6 +17,35 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Compute next version
+        id: version
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tags = gh release list --repo $env:GITHUB_REPOSITORY --limit 100 --json tagName --jq '.[].tagName'
+          $versions = @()
+          foreach ($t in $tags) {
+            if ($t -match '^v(\d+)\.(\d+)\.(\d+)$') {
+              $versions += [version]"$($Matches[1]).$($Matches[2]).$($Matches[3])"
+            }
+          }
+          $pkg = [version](Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($versions.Count -gt 0) {
+            $latest = ($versions | Sort-Object | Select-Object -Last 1)
+            $next = [version]"$($latest.Major).$($latest.Minor).$($latest.Build + 1)"
+          } else {
+            $next = $pkg
+          }
+          if ($pkg -gt $next) { $next = $pkg }
+          while ($tags -contains "v$next") {
+            $next = [version]"$($next.Major).$($next.Minor).$($next.Build + 1)"
+          }
+          Write-Host "Building version $next (package.json: $pkg)"
+          "version=$next" >> $env:GITHUB_OUTPUT
+      - name: Apply version
+        shell: pwsh
+        run: npm version ${{ steps.version.outputs.version }} --no-git-tag-version --allow-same-version
       - run: npm ci
       - run: npm run build
       - name: Package Windows installers
@@ -26,11 +55,18 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: JumpDesk-Windows
-          path: dist/*.exe
+          path: |
+            dist/*.exe
+            dist/latest.yml
+            dist/*.blockmap
           if-no-files-found: error
       - name: Publish to release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.2.12-zh
-          name: JumpDesk 0.2.12 中文版
-          files: dist/*.exe
+          tag_name: v${{ steps.version.outputs.version }}
+          name: JumpDesk ${{ steps.version.outputs.version }} 中文版
+          fail_on_unmatched_files: true
+          files: |
+            dist/*.exe
+            dist/latest.yml
+            dist/*.blockmap
