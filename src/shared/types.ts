@@ -135,7 +135,7 @@ export interface AppSettings {
   /** Son kullanılan JumpServer adresleri (en yenisi başta). */
   recentServers?: string[]
   /** Son seçilen arayüz dili; giriş ekranı ve ana sürecin iletileri bu dildedir. */
-  language?: 'en' | 'tr'
+  language?: 'zh' | 'en' | 'tr'
   /** Yeni sürüm kendiliğinden denetlenir (yoksa açık). Bilgisayara özeldir, dışa aktarılmaz. */
   autoUpdateCheck?: boolean
 }
