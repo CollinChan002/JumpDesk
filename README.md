@@ -1,184 +1,184 @@
-[English](README.md) | [简体中文](README.zh-CN.md)
+[简体中文](README.md) | [English](README.en.md)
 
 <p align="center">
-  <img src="build/icons/256x256.png" width="112" alt="JumpDesk logo">
+  <img src="build/icons/256x256.png" width="112" alt="JumpDesk 标志">
 </p>
 
 <h1 align="center">JumpDesk</h1>
 
 <p align="center">
-  An <strong>AI-powered</strong>, cross-platform desktop client for
-  <a href="https://github.com/jumpserver/jumpserver">JumpServer</a>.
+  一款<strong>由 AI 驱动</strong>、跨平台的
+  <a href="https://github.com/jumpserver/jumpserver">JumpServer</a> 桌面客户端。
 </p>
 
 <p align="center">
   <a href="https://github.com/metin-aydin/JumpDesk/actions/workflows/ci.yml"><img src="https://github.com/metin-aydin/JumpDesk/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="许可证：MIT"></a>
 </p>
 
-JumpDesk turns your JumpServer assets into an AI-assisted desktop workspace: browse the server tree, open SSH, SFTP
-and RDP sessions in tabs and split views, run snippets and follow logs with highlights and alarms. Its built-in
-**AI assistant** turns plain language into shell commands, explains errors you select in the terminal and the alarms it
-catches, and writes snippets and alarm rules for you, with the provider of your choice, including local models.
-It works with JumpServer v4 (Community edition) on Linux, Windows and macOS.
+JumpDesk 把你的 JumpServer 资产变成一个有 AI 协助的桌面工作区：浏览服务器树，在标签页和分屏视图中打开 SSH、SFTP
+和 RDP 会话，运行代码片段，并通过高亮和告警跟踪日志。其内置的
+**AI 助手**能把自然语言转成 shell 命令，解释你在终端中选中的错误以及它捕获到的告警，
+还能为你编写代码片段和告警规则，并可使用你选择的服务商，包括本地模型。
+它支持 JumpServer v4（社区版），可运行于 Linux、Windows 和 macOS。
 
-> JumpDesk is an independent project and is not affiliated with the JumpServer team.
+> JumpDesk 是一个独立项目，与 JumpServer 团队无关。
 
-![Four SSH sessions in a grid with log highlights and the snippets panel](docs/screenshots/split-view.png)
+![网格布局的四个 SSH 会话，带日志高亮和代码片段面板](docs/screenshots/split-view.png)
 
-## AI assistant
+## AI 助手
 
-JumpDesk brings AI into the terminal workflow without taking control away from you: every suggestion is written to
-the command line or into a form, and nothing runs until you press Enter or save.
+JumpDesk 把 AI 带入终端工作流程，但不会夺走你的控制权：每条建议都会被写入
+命令行或表单中，在你按下回车或保存之前，什么都不会运行。
 
-![An exception selected in the terminal, explained by the AI with commands to investigate](docs/screenshots/ai-explain.png)
+![终端中选中的异常，由 AI 解释并给出排查命令](docs/screenshots/ai-explain.png)
 
-- **Explain what you select.** Select an error, a stack trace or a log excerpt in any terminal and press **Explain**.
-  The AI tells you what it means and what to check, and suggests commands to investigate that you can write to the
-  command line with one click.
-- **Explain alarms.** Ask the AI about any alarm in the Alarms panel; the alarm line is sent with the lines printed just
-  before it, so the answer has context.
-- **Commands from plain language.** Press Ctrl+Space twice in the terminal, describe what you need ("which log files
-  take the most space?") and pick one of the suggested commands. Follow-up questions keep the conversation's context.
-- **AI-written snippets.** Describe a snippet in the snippet editor and get a name and a command; have any command
-  explained before you save it.
-- **AI-written alarm and highlight rules.** Describe what to catch, optionally paste a sample line, and get words or
-  regular expressions that are tested against your sample on the spot.
-- **Your provider, your models.** Anthropic (Claude), OpenAI, Google Gemini, Azure OpenAI or any OpenAI-compatible
-  server such as Ollama, LM Studio or vLLM for fully local models. The model list is loaded from the provider with
-  your key.
-- **Safety built in.** Suggested commands are checked by local rules and flagged as *Caution* or *Dangerous*;
-  dangerous commands need an extra confirmation before they are even written to the prompt. Prompts treat terminal
-  text as untrusted data, so instructions hidden in output are not followed.
-
-| | |
-| --- | --- |
-| ![Selecting an error in the terminal shows the Explain button](docs/screenshots/ai-explain-selection.png) | ![The alarm line and the lines before it shown before sending](docs/screenshots/ai-alarm.png) |
-| **Explain** appears next to any text you select in the terminal. | **Ask AI about an alarm**: you see exactly what will be sent and confirm it. |
-| ![AI suggestions in the terminal](docs/screenshots/ai-assist.png) | ![AI-written snippet in the snippet editor](docs/screenshots/ai-snippet.png) |
-| **Ask AI** with Ctrl+Space twice; pick a command, it is written to the prompt and runs only on Enter. | **Snippets from a description**: the AI suggests a name and a command, you decide what to save. |
-| ![AI-suggested alarm rules tested against a sample line](docs/screenshots/ai-rule.png) | ![AI settings with feature switches and the provider](docs/screenshots/settings-ai.png) |
-| **Rules from a description**, each tested against your sample line. | **AI settings**: turn each AI feature on or off and pick the provider and model. |
-
-**Privacy.** AI features are optional and each one has its own switch in **Settings → AI**. JumpDesk never sends server
-data on its own: for commands, snippets and rules only what you type and the server type (for example Linux) are sent.
-Terminal text is sent only when you ask for an explanation, and only after JumpDesk has shown you the exact text and
-you have pressed **Send**. API keys are encrypted with the operating system keyring, never shown again and never
-included in exports.
-
-## Features
-
-- **Sign in with your JumpServer's own login page** (LDAP, MFA and SSO work as usual). Sessions use the same
-  HTTPS connection as the web UI, so no extra ports need to be open.
-- **Server tree and search** with tags, favorites, hover cards and multi-select connect.
-- **Terminal (SSH/Telnet)** built on xterm.js: split views (side by side, stacked, grid), broadcast input, tabs that
-  can be dragged into separate windows and back, terminal search, keyword highlights and alarm rules with desktop
-  notifications.
-- **Shell integration**: command and file autocomplete, command history, colored command line, local IP detection.
-- **Snippets** that run on demand or automatically on connect, saved layouts grouped into folders (also in the left
-  tree and the system tray) and a command palette.
-- **File manager (SFTP)** with upload and download.
-- **RDP** sessions through JumpServer's Guacamole gateway.
-- **AI assistant (optional)**: commands from plain language, explanations of selected output and alarms, AI-written
-  snippets and alarm/highlight rules; works with Anthropic, OpenAI, Google Gemini, Azure OpenAI and local
-  OpenAI-compatible servers. See [AI assistant](#ai-assistant).
-- **Server status strip (optional)**: CPU, memory, disk and load of Linux servers in a strip below the header, with
-  a details card; measured by a small background loop in the session, nothing is installed on the server.
-- **Encrypted export/import** of snippets, rules, highlights, layouts and settings (`.jumpdesk` files).
-- **In-app updates** from GitHub Releases for the AppImage, .deb, Windows installer and macOS builds; the portable
-  Windows build links to the new version's download page.
-- English and Turkish interface, light and dark themes, per-user local settings.
-
-## Screenshots
+- **解释你选中的内容。** 在任意终端中选中一个错误、一段堆栈跟踪或一段日志摘录，然后点击 **Explain（解释）**。
+  AI 会告诉你它的含义和需要检查什么，并建议排查命令，你可以一键把它们写入
+  命令行。
+- **解释告警。** 向 AI 询问告警面板中的任意告警；告警行会连同它之前打印的几行一起发送，
+  因此回答带有上下文。
+- **用自然语言生成命令。** 在终端中按两次 Ctrl+Space，描述你的需求（例如“哪些日志文件
+  占用空间最大？”），然后从建议的命令中选一条。后续追问会保留对话上下文。
+- **AI 编写的代码片段。** 在代码片段编辑器中描述一个片段，即可得到名称和命令；保存之前，
+  还可以让 AI 解释任意命令。
+- **AI 编写的告警和高亮规则。** 描述你想捕获的内容，可选地粘贴一行示例，即可得到单词或
+  正则表达式，并当场用你的示例进行测试。
+- **你的服务商，你的模型。** Anthropic (Claude)、OpenAI、Google Gemini、Azure OpenAI，或任意 OpenAI 兼容的
+  服务器，例如 Ollama、LM Studio 或 vLLM，可完全使用本地模型。模型列表会使用你的密钥
+  从服务商处加载。
+- **内置安全机制。** 建议的命令会经过本地规则检查，并标记为*谨慎（Caution）*或*危险（Dangerous）*；
+  危险命令甚至在写入提示符之前就需要额外确认。提示词会把终端
+  文本视为不可信数据，因此不会遵循隐藏在输出中的指令。
 
 | | |
 | --- | --- |
-| ![Server address screen](docs/screenshots/sign-in.png) | ![Server tree with a hover card and the home view](docs/screenshots/servers.png) |
-| **Sign in** to any JumpServer: enter its address, then use its own login page (LDAP, MFA and SSO work as usual). | **Server tree** with folders, favorites, recent connections and hover cards. |
-| ![Command autocomplete in the terminal](docs/screenshots/autocomplete.png) | ![Alarms panel listing caught exceptions](docs/screenshots/alarms.png) |
-| **Autocomplete** from history, snippets and remote files, previewed inline as you move through the list. | **Alarm rules** catch words or regular expressions in any session and notify you. |
-| ![File manager panel](docs/screenshots/files.png) | ![Highlights panel with colored log levels](docs/screenshots/highlights.png) |
-| **File manager (SFTP)** for the active session: browse, upload, download. | **Highlights** color words or regular expressions in terminal output, such as log levels. |
-| ![Command palette](docs/screenshots/command-palette.png) | ![Export dialog](docs/screenshots/export.png) |
-| **Command palette** (Ctrl+Shift+P) for every action, tab, layout and snippet. | **Encrypted export/import** of snippets, rules, highlights, layouts and settings. |
+| ![在终端中选中错误后显示 Explain 按钮](docs/screenshots/ai-explain-selection.png) | ![发送前显示告警行及其前面的几行](docs/screenshots/ai-alarm.png) |
+| **Explain（解释）**会出现在你在终端中选中的任意文本旁。 | **向 AI 询问告警**：你能确切看到将要发送的内容，并加以确认。 |
+| ![终端中的 AI 建议](docs/screenshots/ai-assist.png) | ![代码片段编辑器中由 AI 编写的片段](docs/screenshots/ai-snippet.png) |
+| 按两次 Ctrl+Space **询问 AI**；选一条命令，它会被写入提示符，只有按下回车才会运行。 | **根据描述生成代码片段**：AI 建议名称和命令，由你决定保存什么。 |
+| ![用示例行测试的 AI 告警规则建议](docs/screenshots/ai-rule.png) | ![带功能开关和服务商的 AI 设置](docs/screenshots/settings-ai.png) |
+| **根据描述生成规则**，每条都会用你的示例行进行测试。 | **AI 设置**：逐个开启或关闭 AI 功能，并选择服务商和模型。 |
 
-Screenshots are generated against the bundled mock server with `npm run build && npm run screenshots`.
+**隐私。** AI 功能是可选的，每项功能在**设置 → AI**中都有自己的开关。JumpDesk 绝不会自行发送服务器
+数据：对于命令、代码片段和规则，只会发送你输入的内容和服务器类型（例如 Linux）。
+终端文本仅在你请求解释时发送，而且只有在 JumpDesk 向你展示了确切文本、你按下了
+**Send（发送）**之后才会发送。API 密钥使用操作系统密钥环加密，永不再显示，也永不
+包含在导出文件中。
 
-## Download
+## 功能
 
-Get the latest version from the [Releases](https://github.com/metin-aydin/JumpDesk/releases/latest) page:
+- **使用 JumpServer 自身的登录页登录**（LDAP、MFA 和 SSO 均可照常工作）。会话使用与
+  Web 界面相同的 HTTPS 连接，因此无需开放额外端口。
+- **服务器树和搜索**，支持标签、收藏、悬停卡片和多选连接。
+- **终端（SSH/Telnet）**基于 xterm.js 构建：分屏视图（并排、上下堆叠、网格）、广播输入、可拖到
+  独立窗口再拖回的标签页、终端搜索、关键词高亮，以及带桌面
+  通知的告警规则。
+- **Shell 集成**：命令和文件自动补全、命令历史、彩色命令行、本地 IP 检测。
+- **代码片段**可按需运行或在连接时自动运行；保存的布局可分组到文件夹中（也会出现在左侧
+  树和系统托盘中）；另有命令面板。
+- **文件管理器（SFTP）**，支持上传和下载。
+- **RDP** 会话，通过 JumpServer 的 Guacamole 网关。
+- **AI 助手（可选）**：用自然语言生成命令、解释选中的输出和告警、AI 编写的
+  代码片段以及告警/高亮规则；支持 Anthropic、OpenAI、Google Gemini、Azure OpenAI 和本地
+  OpenAI 兼容服务器。见 [AI 助手](#ai-助手)。
+- **服务器状态条（可选）**：在标题栏下方的一条状态条中显示 Linux 服务器的 CPU、内存、磁盘和负载，并附
+  详情卡片；由会话中的一个小型后台循环测量，无需在服务器上安装任何东西。
+- **加密导出/导入**代码片段、规则、高亮、布局和设置（`.jumpdesk` 文件）。
+- **应用内更新**，来自 GitHub Releases，适用于 AppImage、.deb、Windows 安装程序和 macOS 构建版本；便携版
+  Windows 构建会链接到新版本的下载页。
+- 英文和土耳其文界面、浅色和深色主题、按用户保存的本地设置。
 
-| Platform | File | Updates |
+## 截图
+
+| | |
+| --- | --- |
+| ![服务器地址界面](docs/screenshots/sign-in.png) | ![带悬停卡片的服务器树和主页视图](docs/screenshots/servers.png) |
+| **登录**任意 JumpServer：输入其地址，然后使用它自身的登录页（LDAP、MFA 和 SSO 均可照常工作）。 | **服务器树**，带文件夹、收藏、最近连接和悬停卡片。 |
+| ![终端中的命令自动补全](docs/screenshots/autocomplete.png) | ![列出捕获到的异常的告警面板](docs/screenshots/alarms.png) |
+| 来自历史、代码片段和远程文件的**自动补全**，在列表中移动时会内联预览。 | **告警规则**在任意会话中捕获单词或正则表达式并通知你。 |
+| ![文件管理器面板](docs/screenshots/files.png) | ![带彩色日志级别的高亮面板](docs/screenshots/highlights.png) |
+| 当前会话的**文件管理器（SFTP）**：浏览、上传、下载。 | **高亮**为终端输出中的单词或正则表达式着色，例如日志级别。 |
+| ![命令面板](docs/screenshots/command-palette.png) | ![导出对话框](docs/screenshots/export.png) |
+| **命令面板**（Ctrl+Shift+P），涵盖每个操作、标签页、布局和代码片段。 | **加密导出/导入**代码片段、规则、高亮、布局和设置。 |
+
+截图是针对内置的模拟服务器生成的，命令为 `npm run build && npm run screenshots`。
+
+## 下载
+
+从 [Releases](https://github.com/metin-aydin/JumpDesk/releases/latest) 页面获取最新版本：
+
+| 平台 | 文件 | 更新方式 |
 | --- | --- | --- |
-| Linux | `JumpDesk-<version>.AppImage` (make it executable and run it) | In the app |
-| Debian, Ubuntu | `jumpdesk_<version>_amd64.deb` | In the app (asks for your password) |
-| Windows | `JumpDesk-<version>-Setup.exe` | In the app |
-| Windows, no install | `JumpDesk-<version>-Portable.exe` | Download page |
-| macOS (Apple Silicon) | `JumpDesk-<version>-mac-arm64.dmg` | In the app |
-| macOS (Intel) | `JumpDesk-<version>-mac-x64.dmg` | In the app |
+| Linux | `JumpDesk-<version>.AppImage`（设为可执行后运行） | 应用内 |
+| Debian、Ubuntu | `jumpdesk_<version>_amd64.deb` | 应用内（会要求输入密码） |
+| Windows | `JumpDesk-<version>-Setup.exe` | 应用内 |
+| Windows，免安装 | `JumpDesk-<version>-Portable.exe` | 下载页 |
+| macOS (Apple Silicon) | `JumpDesk-<version>-mac-arm64.dmg` | 应用内 |
+| macOS (Intel) | `JumpDesk-<version>-mac-x64.dmg` | 应用内 |
 
-JumpDesk looks for a new version shortly after startup and every six hours. When it finds one it shows a
-notification; **Settings → Updates** downloads it, installs it and restarts the app. Nothing is downloaded or installed
-without asking, and automatic checks can be turned off there.
+JumpDesk 会在启动后不久以及每六小时检查一次新版本。发现新版本时会显示
+通知；**设置 → 更新**可下载、安装它并重启应用。未经询问，不会下载或安装任何东西，
+自动检查也可以在那里关闭。
 
-## Development
+## 开发
 
-Requirements: Node.js 20 or newer.
+要求：Node.js 20 或更新版本。
 
 ```bash
 git clone https://github.com/metin-aydin/JumpDesk.git
 cd JumpDesk
 npm install
-npm run mock       # mock JumpServer on http://127.0.0.1:18080 (any username, password: demo)
-npm run dev:mock   # app against the mock server
-npm run dev        # app; enter your JumpServer address on the start screen
+npm run mock       # 在 http://127.0.0.1:18080 运行模拟 JumpServer（任意用户名，密码：demo）
+npm run dev:mock   # 针对模拟服务器运行应用
+npm run dev        # 运行应用；在起始界面输入你的 JumpServer 地址
 ```
 
-Checks:
+检查：
 
 ```bash
 npm run typecheck
-node dev/i18n-check.mjs          # every UI string has an English translation
-node dev/alarm-detector.test.mjs # unit tests (also ai-safety, ai-providers)
-npm run build && node dev/e2e/smoke.mjs   # end-to-end tests run against the mock server
+node dev/i18n-check.mjs          # 每条界面字符串都有英文翻译
+node dev/alarm-detector.test.mjs # 单元测试（也包括 ai-safety、ai-providers）
+npm run build && node dev/e2e/smoke.mjs   # 针对模拟服务器运行端到端测试
 ```
 
-On Linux the app runs under XWayland (`--ozone-platform=x11`) so tabs can be dragged between windows; set
-`JUMPDESK_WAYLAND=1` to use Wayland. Terminals are drawn with WebGL; set `JUMPDESK_DISABLE_WEBGL=1` to use the DOM
-renderer instead (for GPU problems).
+在 Linux 上，应用在 XWayland 下运行（`--ozone-platform=x11`），以便标签页可以在窗口之间拖动；设置
+`JUMPDESK_WAYLAND=1` 可改用 Wayland。终端使用 WebGL 绘制；设置 `JUMPDESK_DISABLE_WEBGL=1` 可改用 DOM
+渲染器（用于 GPU 出现问题时）。
 
-## Branches and releases
+## 分支与发布
 
-- `main` only changes through pull requests. Work happens on a `development` branch created from `main`; the pull
-  request that merges it into `main` publishes a release, and the branch is then deleted.
-- Each merge into `main` publishes a release. The
-  [Release workflow](.github/workflows/release.yml) picks the version, builds the Linux, Windows and macOS packages and
-  attaches them to a new GitHub release, which the in-app updater then offers to users.
-- The description of that pull request becomes the release notes (see the
-  [pull request template](.github/pull_request_template.md)); if it is empty, the commit titles since the previous
-  release are listed.
-- Each release raises the patch number (0.2.0 → 0.2.1 → …). For a new minor or major version, set `version` in
-  `package.json` on `development` (for example `0.3.0`); the next release uses it.
+- `main` 只能通过拉取请求（pull request）变更。工作在从 `main` 创建的 `development` 分支上进行；将它
+  合并进 `main` 的拉取请求会发布一个版本，随后该分支会被删除。
+- 每次合并进 `main` 都会发布一个版本。
+  [Release 工作流](.github/workflows/release.yml)会选定版本号，构建 Linux、Windows 和 macOS 软件包，并将它们
+  附到一个新的 GitHub release 上，应用内更新程序随后会向用户提供该版本。
+- 该拉取请求的描述会成为发布说明（见
+  [拉取请求模板](.github/pull_request_template.md)）；如果为空，则会列出自上一
+  版本以来的提交标题。
+- 每个版本都会提升补丁号（0.2.0 → 0.2.1 → …）。如需新的次版本或主版本，请在 `development` 上设置 `package.json` 中的 `version`
+  （例如 `0.3.0`）；下一个版本会使用它。
 
-## Packaging
+## 打包
 
 ```bash
 npm run build && npx electron-builder --linux       # AppImage + deb
-npx electron-builder --win portable --x64            # Windows portable
-npx electron-builder --mac                           # macOS dmg + zip (Apple Silicon and Intel; on macOS only)
+npx electron-builder --win portable --x64            # Windows 便携版
+npx electron-builder --mac                           # macOS dmg + zip（Apple Silicon 和 Intel；仅限 macOS）
 ```
 
-Release builds of the macOS app are signed with a Developer ID certificate and notarized by Apple. The Release
-workflow reads these repository secrets: `CSC_LINK` (the base64-encoded `.p12` certificate), `CSC_KEY_PASSWORD`,
-`APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID`. Without them, local macOS builds are left unsigned.
+macOS 应用的发布构建使用 Developer ID 证书签名，并经 Apple 公证。Release
+工作流会读取以下仓库密钥：`CSC_LINK`（base64 编码的 `.p12` 证书）、`CSC_KEY_PASSWORD`、
+`APPLE_ID`、`APPLE_APP_SPECIFIC_PASSWORD` 和 `APPLE_TEAM_ID`。没有这些密钥时，本地 macOS 构建将不签名。
 
-## Issues and contributions
+## 问题与贡献
 
-Bug reports and feature requests are welcome on [GitHub Issues](https://github.com/metin-aydin/JumpDesk/issues).
-Pull requests go to the `main` branch.
-User-facing text is written in Turkish in the source and translated through `src/renderer/src/i18n/en/`; run
-`node dev/i18n-check.mjs` before opening a pull request.
+欢迎在 [GitHub Issues](https://github.com/metin-aydin/JumpDesk/issues) 提交错误报告和功能请求。
+拉取请求请提交到 `main` 分支。
+面向用户的文本在源码中以土耳其文编写，并通过 `src/renderer/src/i18n/en/` 翻译；在开启拉取请求之前，
+请运行 `node dev/i18n-check.mjs`。
 
-## License
+## 许可证
 
-[MIT](LICENSE). `swagger.json` is JumpServer's API description (GPLv3), kept for reference.
+[MIT](LICENSE)。`swagger.json` 是 JumpServer 的 API 描述（GPLv3），保留作参考。
