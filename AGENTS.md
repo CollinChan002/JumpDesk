@@ -5,7 +5,7 @@
 ## 不可回退的改动
 - RDP 键盘布局 `en-us-qwerty`（`src/renderer/src/features/rdp/RdpPane.tsx`），上游写死土耳其布局 `tr-tr-qwerty` 是 bug，不要同步回来。
 - 简体中文界面：`src/renderer/src/i18n/zh/` 词典与 en 键对齐，默认语言中文，`README.md` 默认中文（英文在 `README.en.md`）。
-- 自动更新指向自有 Release（CollinChan002/JumpDesk，`src/main/updater.ts` 的 `REPO` 与 `electron-builder.yml` publish 一致），不要指回上游。只有 Setup（NSIS）版能应用内自更新；Portable 版只提示新版并引导去 Release 页手动下载。旧版（updater 为 no-op）升到带自动更新的版本需手动装一次。
+- 自动更新指向自有 Release（CollinChan002/JumpDesk，`src/main/updater.ts` 的 `REPO` 与 `electron-builder.yml` publish 一致），不要指回上游。只打包 Setup（NSIS）安装版，不再编译 Portable 便携版（用户 2026-12-31 定；工作流 `electron-builder --win nsis`）。旧版（updater 为 no-op）升到带自动更新的版本需手动装一次。
 - 版本自动递增：CI 打包前按最新 Release tag `vX.Y.Z`（忽略 `v0.2.12-zh` 这类后缀 tag）计算 patch+1 写入 `package.json`（`npm version <v> --no-git-tag-version --allow-same-version`），保证 >= 仓库内版本且 tag 不冲突；Release tag `v<version>`，名称 `JumpDesk <version> 中文版`，资产含 `dist/*.exe`、`dist/latest.yml`、`dist/*.blockmap`（electron-updater 靠 latest.yml 检查更新）。
 - 只打包 Windows：`.github/workflows/build-windows.yml`，push main 触发，打包后发布到版本化 Release。上游全平台 `release.yml` 已在仓库 Actions 里禁用，不要重新启用（macOS 签名/runner 问题）。
 
