@@ -27,6 +27,8 @@ const EN: Record<string, string> = {
   'Dışa Aktar': 'Export',
   'İçe Aktar': 'Import',
   Pencere: 'Window',
+  'Güncelleme denetlenemedi: {message}': 'Could not check for updates: {message}',
+  'Güncelleme indirilemedi: {message}': 'Could not download the update: {message}',
   'Kurulum başlatılamadı: {message}': 'Could not start the installation: {message}',
   'Parola penceresi kapatıldı; güncelleme kurulmadı.':
     'The password window was closed; the update was not installed.',
@@ -106,6 +108,8 @@ const ZH: Record<string, string> = {
   'Dışa Aktar': '导出',
   'İçe Aktar': '导入',
   Pencere: '窗口',
+  'Güncelleme denetlenemedi: {message}': '检查更新失败：{message}',
+  'Güncelleme indirilemedi: {message}': '下载更新失败：{message}',
   'Kurulum başlatılamadı: {message}': '无法启动安装：{message}',
   'Parola penceresi kapatıldı; güncelleme kurulmadı.': '密码窗口已关闭，未安装更新。',
   'JumpDesk bu oturumda yönetici yetkisi isteyemiyor. Tepsi simgesinden "Çıkış" ile kapatıp yeniden açın, sonra tekrar deneyin.':

@@ -2,7 +2,7 @@
   "name": "jumpdesk",
   "productName": "JumpDesk",
   "desktopName": "jumpdesk.desktop",
-  "version": "0.2.12",
+  "version": "0.2.13",
   "description": "Cross-platform desktop client for JumpServer (open-source PAM/bastion): tabbed SSH, RDP and SFTP sessions, split panes, snippets, alarm and highlight rules",
   "main": "./out/main/index.js",
   "author": "metin-aydin",
